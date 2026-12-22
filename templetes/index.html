@@ -1,0 +1,13 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Student Performance Prediction</title>
+<style>body{font-family:system-ui,sans-serif;background:#eef2f7;color:#172033;max-width:640px;margin:auto;padding:20px}
+section{background:#fff;border-radius:12px;padding:20px;margin:14px 0;box-shadow:0 2px 8px #0001}h1{color:#1e3a8a}
+label{display:block;margin:10px 0 3px}input,button{width:100%;box-sizing:border-box;padding:10px;border-radius:8px;border:1px solid #cbd5e1;font-size:1rem}
+button{background:#1d4ed8;color:#fff;border:0;margin-top:16px}table{width:100%;text-align:left}b.big{font-size:2.5rem;color:#1d4ed8}</style>
+<h1>Student Performance Prediction System</h1>
+{% if result %}<section>Predicted final score<br><b class="big">{{result[0]}}</b> / 100<p>Grade <b>{{result[1]}}</b> · <b>{{result[2]}}</b></p></section>{% endif %}
+{% if error %}<section>{{error}}</section>{% endif %}
+<section><form method="post">{% for k,f in fields.items() %}
+<label for="{{k}}">{{f[0]}} ({{f[1]}} to {{f[2]}})</label><input id="{{k}}" name="{{k}}" type="number" step="0.1" min="{{f[1]}}" max="{{f[2]}}" value="{{values[k]}}" required>
+{% endfor %}<button>Predict performance</button></form></section>
+<section><h3>Model comparison</h3><table><tr><th>Model<th>MAE<th>R²</tr>{% for n,s in scores.items() %}<tr><td>{{n}}{% if n==best %} (used){% endif %}<td>{{s[0]}}<td>{{s[1]}}</tr>{% endfor %}</table></section>
